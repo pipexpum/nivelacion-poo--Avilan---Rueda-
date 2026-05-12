@@ -13,3 +13,18 @@ Hay 3 errores en el siguiente codigo Java. Identificalos:
       return nombre + " Nv" + nivel;
     }
   }
+
+// bug pyton del bloque 2
+class Personaje:
+    def __init__(self, nombre, vida_max):
+        self.__vida = vida_max      # privado 
+
+    @property
+    def vida(self): return self._vida   // El error: en el getter dice self._vida (un guion bajo) pero 
+                                          el atributo fue definido como self.__vida (dos guiones bajos)
+    @vida.setter
+    def vida(self, v):
+        if v < 0: self.__vida = 0
+        else:     self.__vida = v
+
+        
