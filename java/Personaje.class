@@ -1,0 +1,45 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+public class Personaje {
+   String nombre;
+   String clase;
+   int nivel;
+   double vida;
+   double vidaMaxima;
+   int ataque;
+   int defensa;
+
+   public Personaje(String var1, String var2, double var3, int var5, int var6) {
+      this.nombre = var1;
+      this.clase = var2;
+      this.nivel = 1;
+      this.vida = var3;
+      this.vidaMaxima = var3;
+      this.ataque = var5;
+      this.defensa = var6;
+   }
+
+   public void mostrarEstado() {
+      double var1 = this.vida / this.vidaMaxima * (double)100.0F;
+      int var3 = (int)(var1 / (double)10.0F);
+      String var10000 = "#".repeat(var3);
+      String var4 = "[" + var10000 + ".".repeat(10 - var3) + "]";
+      String var5;
+      if (var1 <= (double)0.0F) {
+         var5 = "MUERTO";
+      } else if (var1 <= (double)25.0F) {
+         var5 = "CRITICO";
+      } else if (var1 <= (double)50.0F) {
+         var5 = "HERIDO";
+      } else if (var1 <= (double)75.0F) {
+         var5 = "ESTABLE";
+      } else {
+         var5 = "SALUDABLE";
+      }
+
+      System.out.printf("%s %.0f%% - %s%n", var4, var1, var5);
+   }
+
+   public String toString() {
+      return String.format("[%s] %s Nv%d | HP:%.0f/%.0f", this.clase, this.nombre, this.nivel, this.vida, this.vidaMaxima);
+   }
+}

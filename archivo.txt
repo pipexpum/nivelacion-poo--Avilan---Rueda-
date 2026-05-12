@@ -1,0 +1,15 @@
+Hay 3 errores en el siguiente codigo Java. Identificalos:
+
+  public class Personaje {
+    String nombre;
+    int nivel;
+
+    public personaje(String nombre) {   // error 1: El constructor debe llamarse igual que la clase
+      nombre = nombre;                  // error 2: Está asignando el parámetro a sí mismo debe usarse this:
+      this.nivel = 1;
+    }
+
+    public String toString() {          // error 3:Falta la anotación @Override antes de toString()
+      return nombre + " Nv" + nivel;
+    }
+  }
